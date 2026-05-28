@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidden Medical Causes of Anxiety - Dr. Hamid Fazal</title>
+    <!-- Google Fonts for professional medical look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --accent: #e11d48;
+            --accent-light: #fff1f2;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Profile Header Component */
+        .profile-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            margin-bottom: 3rem;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .profile-img-container {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--primary-light);
+            box-shadow: var(--shadow);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .profile-bio {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        /* Main Content Styling */
+        .content-title {
+            text-align: center;
+            color: var(--primary);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+        }
+
+        .content-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+        }
+
+        /* Grid for clinical topics */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Lists formatting inside cards */
+        .card h3 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin: 1rem 0 0.5rem 0;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .card ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .card ul li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Clinical Pearl Styling */
+        .pearl {
+            background-color: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.25rem;
+            margin-top: 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .pearl-title {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .pearl-text {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            color: #9f1239;
+            font-size: 1.05rem;
+        }
+
+        /* Red Flags Specific Styling */
+        .red-flags-card {
+            border: 1px solid #fca5a5;
+            background: linear-gradient(180deg, #ffffff 0%, #fff5f5 100%);
+        }
+        
+        .red-flags-card h2 {
+            color: var(--accent);
+            border-bottom: 2px solid #fee2e2;
+        }
+
+        .red-flags-card ul li::before {
+            color: var(--accent);
+        }
+
+        /* Mimics Badge Layout */
+        .mimics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .mimic-badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-align: center;
+            border: 1px solid #dbeafe;
+        }
+
+        /* Action Steps for Physicians */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            background: var(--primary-light);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #dbeafe;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.85rem;
+        }
+
+        .step-content strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .profile-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 1.5rem;
+                gap: 1.5rem;
+            }
+
+            .profile-img-container {
+                margin: 0 auto;
+            }
+
+            .profile-bio {
+                text-align: left;
+            }
+
+            .content-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Professional Profile Section -->
+        <header class="profile-card">
+            <div class="profile-img-container">
+                <img src="https://i.ibb.co/1tQ5DG7W/1776180140383.png" alt="Dr. Hamid Fazal" class="profile-img">
+            </div>
+            <div class="profile-info">
+                <h1>Dr. Hamid Fazal</h1>
+                <div class="profile-subtitle">MBBS, MD (USA), PGD (Nutrition)</div>
+                <p class="profile-bio">
+                    Physician working at the intersection of chronic disease and mental health. He has experience in ICU medicine, CKD and dialysis care, and served for four years as OPD In-charge managing patients with chronic kidney disease, diabetes, and hypertension. He is also involved in psychiatry community outreach services, including care for patients with neurodevelopmental and neurocognitive disorders such as epilepsy, cerebral palsy, intellectual disability, and behavioral conditions. His clinical and academic interests include neuropsychiatry, cognitive aging, dementia, nutrition in chronic disease, and psychiatric manifestations of chronic medical illnesses. He is passionate about leveraging AI-assisted tools and evidence-based approaches to develop accessible medical education resources for clinicians, students, and healthcare professionals worldwide, while working toward expanding community support services for special-needs children.
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Medical Content Section -->
+        <main>
+            <h2 class="content-title">Hidden Medical Causes of Anxiety</h2>
+            <p class="content-subtitle">Many patients presenting with “anxiety” actually have an underlying medical, endocrine, cardiac, respiratory, or medication-related cause. Missing these conditions may delay life-saving treatment.</p>
+
+            <div class="grid">
+                
+                <!-- Red Flags -->
+                <section class="card red-flags-card">
+                    <h2>⚠️ Red Flags Suggesting a Medical Cause</h2>
+                    <p style="margin-bottom: 1rem; font-weight: 500;">Be highly suspicious of secondary systemic causes if the presentation includes:</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.5rem;">
+                        <ul>
+                            <li>New-onset anxiety after age 40</li>
+                            <li>Sudden severe panic-like episodes</li>
+                            <li>No prior psychiatric history</li>
+                            <li>Weight loss, fever, palpitations</li>
+                            <li>Episodic hypertension</li>
+                        </ul>
+                        <ul>
+                            <li>Syncope or chest pain</li>
+                            <li>Tremor, diaphoresis</li>
+                            <li>Medication/substance trigger</li>
+                            <li>Poor response to psychiatric treatment</li>
+                        </ul>
+                    </div>
+                    <div class="pearl">
+                        <div class="pearl-title">Clinical Pearl</div>
+                        <div class="pearl-text">“Not every anxious patient has an anxiety disorder.”</div>
+                    </div>
+                </section>
+
+                <!-- Hyperthyroidism -->
+                <section class="card">
+                    <h2>1. Hyperthyroidism</h2>
+                    <p>A common endocrine mimic of anxiety caused by overproduction of thyroid hormones.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+                        <div>
+                            <h3>Symptoms</h3>
+                            <ul>
+                                <li>Anxiety & Irritability</li>
+                                <li>Palpitations & Insomnia</li>
+                                <li>Tremor & Sweating</li>
+                                <li>Heat intolerance</li>
+                                <li>Weight loss despite appetite</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Signs & Investigations</h3>
+                            <ul>
+                                <li>Fine tremor & Tachycardia</li>
+                                <li>Goiter</li>
+                                <li>Lid lag/exophthalmos (Graves)</li>
+                                <li><strong>TSH ↓</strong></li>
+                                <li><strong>Free T4/T3 ↑</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <h3>Management</h3>
+                        <p style="font-size: 0.95rem;">Treat primary thyroid disease. Beta blockers (e.g., propranolol) help control systemic tremor and palpitations. Avoid mislabeling as primary psychiatric illness.</p>
+                    </div>
+                    <div class="pearl">
+                        <div class="pearl-title">Clinical Pearl</div>
+                        <div class="pearl-text">Hyperthyroidism may present layout-for-layout as “panic disorder.”</div>
+                    </div>
+                </section>
+
+                <!-- Arrhythmias -->
+                <section class="card">
+                    <h2>2. Arrhythmias</h2>
+                    <p>Cardiac rhythm disorders commonly mimic panic attacks due to overlap in autonomic activation.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+                        <div>
+                            <h3>Common Types & Presentation</h3>
+                            <ul>
+                                <li>SVT, Atrial Fibrillation, PVCs, Sinus Tachycardia</li>
+                                <li>Sudden palpitations</li>
+                                <li>Chest tightness & Breathlessness</li>
+                                <li>Dizziness & Sense of doom</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Clues & Investigations</h3>
+                            <ul>
+                                <li>Abrupt onset and termination</li>
+                                <li>Syncope or exertion triggers</li>
+                                <li>Family history of sudden death</li>
+                                <li>Workup: ECG, Holter monitoring, Electrolytes, Echocardiography</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pearl">
+                        <div class="pearl-title">Clinical Pearl</div>
+                        <div class="pearl-text">Many patients diagnosed with “panic attacks” actually have paroxysmal SVT.</div>
+                    </div>
+                </section>
+
+                <!-- Pheochromocytoma -->
+                <section class="card">
+                    <h2>3. Pheochromocytoma</h2>
+                    <p>A rare but critical catecholamine-secreting neuroendocrine tumor of the adrenal medulla.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+                        <div>
+                            <h3>The Classic Triad</h3>
+                            <ul>
+                                <li><strong>Episodic headache</strong></li>
+                                <li><strong>Profuse sweating</strong></li>
+                                <li><strong>Palpitations</strong></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Associated Signs & Workup</h3>
+                            <ul>
+                                <li>Severe sudden anxiety/panic & Tremor</li>
+                                <li>Episodic hypertension & Pallor</li>
+                                <li>Plasma free metanephrines</li>
+                                <li>24-hour urinary catecholamines</li>
+                                <li>CT/MRI adrenal imaging</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pearl">
+                        <div class="pearl-title">Clinical Pearl</div>
+                        <div class="pearl-text">Think pheochromocytoma in cases presenting with “panic attacks + severe hypertension.”</div>
+                    </div>
+                </section>
+
+                <!-- Asthma Inhalers -->
+                <section class="card">
+                    <h2>4. Asthma Inhalers (Beta-agonists)</h2>
+                    <p>Commonly prescribed respiratory medications like <strong>Salbutamol (albuterol), Formoterol, and Terbutaline</strong> can induce profound physical symptoms of anxiety.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+                        <div>
+                            <h3>Somatic Symptoms</h3>
+                            <ul>
+                                <li>Tremor & Palpitations</li>
+                                <li>Restlessness & Nervousness</li>
+                                <li>Tachycardia</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Higher Risk Profiles</h3>
+                            <ul>
+                                <li>Frequent inhaler overuse</li>
+                                <li>Elderly demographics</li>
+                                <li>High-dose nebulization therapies</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <h3>Management Strategy</h3>
+                        <p style="font-size: 0.95rem;">Review inhaler delivery technique, assess for overuse patterns, optimize background asthma controller therapies, and offer targeted clinical reassurance.</p>
+                    </div>
+                    <div class="pearl">
+                        <div class="pearl-title">Clinical Pearl</div>
+                        <div class="pearl-text">Patients may mistake systemic beta-agonist side effects for worsening psychological anxiety.</div>
+                    </div>
+                </section>
+
+                <!-- Caffeine -->
+                <section class="card">
+                    <h2>5. Caffeine Consumption</h2>
+                    <p>One of the most clinically under-recognized and socially ubiquitous dietary causes of anxiety flare-ups.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+                        <div>
+                            <h3>Symptoms & Sources</h3>
+                            <ul>
+                                <li>Coffee, Tea, Energy drinks, Pre-workouts, Colas</li>
+                                <li>Anxiety, Restlessness, and Insomnia</li>
+                                <li>Tremor, Palpitations, and GI upset</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>High-Risk Individuals</h3>
+                            <ul>
+                                <li>Patients with pre-existing panic disorder</li>
+                                <li>Adolescents & Sleep-deprived individuals</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <h3>Management</h3>
+                        <p style="font-size: 0.95rem;">Implement a gradual dietary taper to avoid withdrawal headaches, strictly eliminate evening intake, and systematically identify hidden caffeine sources.</p>
+                    </div>
+                    <div class="pearl">
+                        <div class="pearl-title">Clinical Pearl</div>
+                        <div class="pearl-text">High-caffeine energy drinks can acutely precipitate robust panic attacks.</div>
+                    </div>
+                </section>
+
+                <!-- Steroids -->
+                <section class="card">
+                    <h2>6. Corticosteroids</h2>
+                    <p>Exogenous glucocorticoids such as <strong>Prednisolone, Dexamethasone, and Hydrocortisone</strong> can cause major organic psychiatric symptoms via hypothalamic-pituitary-adrenal axis disruption.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+                        <div>
+                            <h3>Psychiatric Effects</h3>
+                            <ul>
+                                <li>Anxiety, Agitation, and Insomnia</li>
+                                <li>Rapid mood swings & Severe Depression</li>
+                                <li>Mania & Steroid-Induced Psychosis</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Risk Factors & Actions</h3>
+                            <ul>
+                                <li>High doses and prolonged duration</li>
+                                <li>Prior baseline psychiatric illnesses</li>
+                                <li>Management: Reduce dose if safely possible, emphasize morning dosing schedule, monitor mental status, and initiate targeted psychiatric management if severe.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pearl">
+                        <div class="pearl-title">Clinical Pearl</div>
+                        <div class="pearl-text">Steroid-induced psychiatric symptoms can happen incredibly fast—often within days of treatment initiation.</div>
+                    </div>
+                </section>
+
+                <!-- Other Mimics -->
+                <section class="card">
+                    <h2>7. Other Important Medical Mimics</h2>
+                    <p>Always maintain a broad differential diagnostic framework. Consider evaluating for:</p>
+                    <div class="mimics-grid">
+                        <div class="mimic-badge">Hypoglycemia</div>
+                        <div class="mimic-badge">Anemia</div>
+                        <div class="mimic-badge">Vitamin B12 Deficiency</div>
+                        <div class="mimic-badge">Mitral Valve Prolapse</div>
+                        <div class="mimic-badge">Pulmonary Embolism</div>
+                        <div class="mimic-badge">Substance Withdrawal</div>
+                        <div class="mimic-badge">Stimulant Use</div>
+                        <div class="mimic-badge">Menopause</div>
+                        <div class="mimic-badge">Sleep Apnea</div>
+                    </div>
+                </section>
+
+                <!-- Practical Approach for Physicians -->
+                <section class="card" style="border: 1px solid #93c5fd; background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);">
+                    <h2 style="color: #15803d; border-bottom: 2px solid #bbf7d0;">📋 Practical Approach for Clinicians</h2>
+                    <div class="steps">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <strong>Rule Out Medical Causes First</strong>
+                                <p style="font-size: 0.9rem; color: var(--text-muted);">Ensure secondary organic causes are completely addressed before establishing a primary psychiatric anxiety diagnosis.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <strong>Systematic Intake Review</strong>
+                                <p style="font-size: 0.9rem; color: var(--text-muted);">Thoroughly audit prescription medications, recreational substances, caffeine load, and over-the-counter (OTC) supplements.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <strong>Objective Vital Assessment</strong>
+                                <p style="font-size: 0.9rem; color: var(--text-muted);">Check vitals manually and carefully: focus on Pulse, Blood Pressure, Temperature, and Oxygen Saturation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Dr. Hamid Fazal. Medical Education Resources. All rights reserved.</p>
+            <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #9ca3af;">Disclaimer: The clinical information presented on this page is purely for educational and reference purposes for medical professionals and students.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
+
